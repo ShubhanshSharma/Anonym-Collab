@@ -1,15 +1,28 @@
 'use client';
 
+import { useAuth } from "@/context/AuthContext";
+import { getToken } from "@/util/storage";
 import { AppBar, Avatar, Box, Button, Container, Toolbar, Typography } from "@mui/material";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import logo from '../assets/logo.png';
+import Image from "next/image";
 
 // Navbar Component
 export default function Navbar()  {
-  const [token, setToken] = useState<string | null>(null);
+  // const [token, setToken] = useState<string | null>(null);
+  
+  const {token} = useAuth();
+  const router = useRouter();
 
   useEffect(() => {
-    setToken(localStorage.getItem('token'));
+    // setToken(getToken());
+    // console.log('got item token: ', token);
+
+    if(!token){
+      router.push('/sign-in')
+    }
 
   },[])
 
@@ -28,17 +41,8 @@ export default function Navbar()  {
         <Toolbar sx={{ justifyContent: 'space-between', px: { xs: 0, sm: 2 } }}>
           {/* Logo Section */}
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-            <Avatar
-              src="https://placehold.co/40x40"
-              alt="MiddleLink Logo"
-              sx={{ 
-                width: 40, 
-                height: 40,
-                backgroundColor: '#000000'
-              }}
-            >
-              ML
-            </Avatar>
+
+            <Image src={logo} alt="logo" width={40} height={40}/>
             <Typography
               variant="h6" 
               component="div"

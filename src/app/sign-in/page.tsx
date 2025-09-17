@@ -58,7 +58,8 @@ export default function SignInPage() {
       // ✅ store globally using context
       setAuth(data.data);
 
-      localStorage.setItem('token', data.data.token)
+      localStorage.setItem('token', data.data.token);
+      // console.log('set token as:- ', token);
 
       console.log("Login successful:", data.message);
 

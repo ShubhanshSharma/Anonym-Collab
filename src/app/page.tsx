@@ -22,6 +22,7 @@ import {
   Support
 } from '@mui/icons-material';
 import Link from 'next/link';
+import { getToken } from '@/util/storage';
 
 
 
@@ -59,6 +60,10 @@ const LandingPage = () => {
       description: "Round-the-clock assistance to ensure smooth transactions and resolve any issues."
     }
   ];
+
+  useEffect(() => {
+    console.log('token is: ', getToken());
+  },[])
 
   return (
     <Box sx={{ minHeight: '100vh', minWidth: '100%', backgroundColor: '#fafafa' }}>

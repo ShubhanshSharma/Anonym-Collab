@@ -101,7 +101,7 @@ export default function ChatLayout({ children }) {
                 <div
                   key={chat.id}
                   onClick={() => handleChatClick(chat)}
-                  className="flex items-center mx-2 rounded-xl border border-gray-300 px-4 py-2   hover:bg-gray-50 cursor-pointer transition-colors duration-200"
+                  className="flex items-center mx-2 rounded-xl border border-gray-300 px-4 py-2 my-2 hover:bg-gray-50 cursor-pointer transition-colors duration-200"
                 >
                   <img
                     src={chat.avatar}
@@ -110,7 +110,7 @@ export default function ChatLayout({ children }) {
                   />
                   <div className="ml-3 flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-lg font-medium text-gray-900 truncate">
+                      <h3 className="text-lg font-bold uppercase text-gray-900 truncate">
                         {chat.name}
                       </h3>
                       <span className="text-xs text-gray-500">

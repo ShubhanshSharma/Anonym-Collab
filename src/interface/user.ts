@@ -7,5 +7,10 @@ export interface User {
   last_seen: string;
   createdAt: string;
   updatedAt: string;
+  chatParticipants: ChatParticipant[];
 
 }
+
+type ChatParticipant = {
+  fake_name: string | null;
+};

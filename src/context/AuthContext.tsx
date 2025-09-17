@@ -1,6 +1,12 @@
 "use client";
 
-import { createContext, useContext, useState, ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  ReactNode,
+} from "react";
 import { User, LoginResponse } from "@/interface";
 
 interface AuthContextType {
@@ -16,15 +22,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
 
+  // ✅ Rehydrate from localStorage on first render
+  useEffect(() => {
+    const savedToken = localStorage.getItem("token");
+    const savedUser = localStorage.getItem("user");
 
+    if (savedToken) setToken(savedToken);
+    if (savedUser) {
+      try {
+        setUser(JSON.parse(savedUser));
+      } catch (e) {
+        console.error("Failed to parse user from localStorage", e);
+      }
+    }
+  }, []);
+
+  // ✅ Save auth data to state + localStorage
   const setAuth = (data: LoginResponse["data"]) => {
     setUser(data.user);
     setToken(data.token);
+
+    localStorage.setItem("token", data.token);
+    localStorage.setItem("user", JSON.stringify(data.user));
   };
 
+  // ✅ Clear state + localStorage on logout
   const logout = () => {
     setUser(null);
     setToken(null);
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
   };
 
   return (
